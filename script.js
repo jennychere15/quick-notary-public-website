@@ -1,4 +1,12 @@
 document.addEventListener('DOMContentLoaded',()=>{
+ const holidayDates=new Set(["2026-12-23","2026-12-24","2026-12-25","2026-12-30","2026-12-31","2027-01-01"]);
+ const holidayNotice="Holiday Operating Hours: Bonita Multi-Services LLC and Quick Notary Public LLC will be closed December 23–25, December 30–31, and January 1 in observance of the holiday season. We will be open December 28–29 from 10 AM to 4 PM and resume our regular business hours on Monday, January 4, 2027. Thank you for your continued support. We wish you and your family a Merry Christmas and a prosperous New Year!";
+ const holidayAck="Thank you for contacting us. Our office is currently closed for the holidays. You are welcome to submit your inquiry or request an appointment for our next available business day. We look forward to assisting you and wish you a wonderful holiday season!";
+ const holidayToday=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const part=t=>p.find(x=>x.type===t).value;return part('year')+'-'+part('month')+'-'+part('day');};
+ const isHolidayNoticePeriod=()=>holidayToday()>='2026-12-23'&&holidayToday()<='2027-01-03';
+
+ if(isHolidayNoticePeriod()){const notice=document.createElement('aside');notice.setAttribute('role','note');notice.style.cssText='background:#fff5d8;color:#172943;border:1px solid #e2c775;padding:0.9rem 1.1rem;line-height:1.5;text-align:center;margin:0;';notice.textContent=holidayNotice;const header=document.querySelector('header');if(header)header.after(notice);else document.body.prepend(notice);}
+
   const cal='https://calendar.app.google/HERnW7iBHC2KgWi48';
   document.querySelectorAll('.menu-toggle').forEach(btn=>{btn.setAttribute('aria-expanded','false');btn.addEventListener('click',()=>{const nav=btn.closest('.site-header').querySelector('.main-nav');const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');});});
   const f=document.getElementById('serviceFinderForm');
